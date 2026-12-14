@@ -174,13 +174,13 @@ html{height:100%;box-sizing:border-box}
   #clockBox{flex:1;min-height:0}
   #clock{flex:1;min-height:0;max-width:none;height:100%;width:100%}
   #qArea{height:100%;gap:10px}
-  .keys{flex:1;min-height:0;grid-auto-rows:minmax(40px,1fr)}
+  .keys{flex:1 0 auto;grid-auto-rows:minmax(40px,1fr)}
   .keys button{height:auto}
   .q{font-size:clamp(19px,2.8vh,23px)}
   .box{height:clamp(48px,7vh,62px);font-size:clamp(28px,4.4vh,34px)}
 }
 /* Tablet landscape: keypad gets its own column */
-@media (min-width:900px) and (min-height:540px) and (min-aspect-ratio:5/4){
+@media (min-width:700px) and (min-height:540px) and (min-aspect-ratio:5/4){
   .play{grid-template-columns:minmax(0,.95fr) minmax(0,2fr)}
   #qArea{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:18px;row-gap:10px}
   #qArea>*{grid-column:1}
@@ -216,10 +216,10 @@ html{height:100%;box-sizing:border-box}
   .hoplab{font-size:12px;padding:0 6px}
   .frog{width:40px;height:33px}
   .total{font-size:13px}
-  .play{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:8px 10px;align-items:start;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+  .play{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;gap:8px 10px;align-items:start;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:10px}
   .play>.panel{display:contents}
   #qArea{display:contents}
-  .stage{grid-column:1;grid-row:1/5;align-self:stretch;background:none;box-shadow:none;border-radius:0;padding:0;min-height:0;gap:4px}
+  .stage{grid-column:1;grid-row:1/6;align-self:stretch;background:none;box-shadow:none;border-radius:0;padding:0;min-height:0;gap:4px}
   #clockBox{flex:1;min-height:0;gap:2px!important}
   #clock{flex:1;min-height:0;max-width:none;width:100%;height:100%}
   .digi{font-size:13px}
@@ -240,18 +240,68 @@ html{height:100%;box-sizing:border-box}
   .box{min-width:58px;height:42px;font-size:24px;border-radius:10px}
   .sayrow{grid-column:2;grid-row:4;gap:6px;align-self:start}
   .ava{width:34px;height:29px}
-  .say{font-size:13.5px;padding:7px 10px;min-height:0}
-  .keys{grid-column:1/-1;grid-row:5;grid-template-columns:repeat(6,1fr);gap:6px}
+  .say{font-size:13px;line-height:1.3;padding:6px 10px;min-height:0}
+  .keys{grid-column:1/-1;grid-row:6;grid-template-columns:repeat(6,1fr);gap:6px}
   .keys button{height:clamp(40px,6.5vh,52px);font-size:22px;border-radius:12px}
   .keys .go{font-size:15px}
-  .row2{grid-column:1/-1;grid-row:6;justify-content:center}
+  .row2{grid-column:1/-1;grid-row:7;justify-content:center}
   .ghost{padding:5px 12px;font-size:13px}
-  #winArea{grid-column:2;grid-row:1/5;gap:8px}
+  #winArea{grid-column:2;grid-row:1/6;gap:8px}
   .win h2{font-size:24px}
   .win p{font-size:15px}
   .bigstars svg{width:32px;height:32px}
   .big{font-size:17px;padding:10px 16px}
 }
+/* Narrow phones: keep the top bar to two rows */
+@media (max-width:389px) and (min-height:480px){
+  .brand{font-size:17px;gap:4px}
+  .brand svg{width:22px;height:22px}
+  header .seg button{padding:4px 8px}
+  .chip{padding:3px 7px}
+}
+/* Short tablets / small laptops: tighten the story and pond */
+@media (min-width:640px) and (min-height:540px) and (max-height:760px){
+  body{padding-block:8px}
+  .wrap{gap:8px}
+  header{gap:8px}
+  .brand{font-size:22px}
+  .brand svg{width:28px;height:28px}
+  .seg button{padding:4px 11px;font-size:14px}
+  .chip{padding:4px 10px}
+  .iconbtn{width:34px;height:34px}
+  .story{padding:8px 16px 2px;gap:2px;border-radius:18px}
+  .story p{font-size:16px}
+  .story .ask{font-size:18px}
+  .tl{padding-top:4px}
+  .node b{font-size:14px}
+  .node .dot{width:32px;height:12px}
+  .hop{padding-bottom:26px}
+  .hop::after{bottom:23px;height:8px}
+  .arc{height:22px}
+  .hoplab{font-size:13px;padding:0 7px}
+  .frog{width:46px;height:38px}
+  .play>.card{padding:12px}
+  #qArea{gap:8px}
+  .q{font-size:clamp(17px,2.8vh,21px)}
+  .ans{font-size:18px}
+  .box{height:clamp(42px,7vh,54px);font-size:clamp(24px,4.2vh,30px)}
+  .say{font-size:15px;padding:7px 12px;min-height:0}
+  .ava{width:40px;height:34px}
+  .keys{gap:6px}
+  .keys button{font-size:22px}
+  .ghost{padding:5px 12px;font-size:14px}
+}
+/* Safety net: if a screen is still too small (or text is zoomed), let the page scroll instead of
+   squeezing the keypad out of its card. Toggled by fitCheck() in the script. */
+html.free body{height:auto;overflow:auto}
+html.free .wrap{height:auto}
+html.free .play{flex:none}
+html.free .play>.card{overflow:visible}
+html.free #qArea{height:auto}
+html.free #clockBox{flex:none}
+html.free #clock{flex:none;height:auto;width:100%;max-width:280px}
+html.free .keys{flex:none;grid-auto-rows:minmax(44px,auto)}
+@media (max-width:639px){html.free .keys button{height:44px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 </style>
@@ -603,6 +653,39 @@ function hop(i, f, height, ms, my){
 }
 const clockIdx = st => steps.filter(s => s.kind === 'clock').indexOf(st);
 addEventListener('resize', () => placeFrog(frogI, frogF));
+
+/* ---------- fit check: never let the keypad leave its card or the screen ---------- */
+const FIT_MQ = matchMedia('(min-width:640px) and (min-height:540px), (max-width:639px) and (min-height:480px)');
+function overflowing(){
+  const se = document.scrollingElement, play = $('.play').getBoundingClientRect();
+  if(se.scrollHeight > innerHeight + 2) return true;
+  if([...document.querySelectorAll('.play>.card')].some(c => !c.hidden && c.scrollHeight > c.clientHeight + 2)) return true;
+  const k = $('#keys');
+  if(k.offsetParent){
+    if(k.scrollHeight > k.clientHeight + 2) return true;
+    const kr = k.getBoundingClientRect();
+    if(kr.bottom > play.bottom + 2) return true;
+    // the question, answer boxes or Pip's bubble must not slide under the keypad
+    for(const s of ['#q', '#ans', '.sayrow']){
+      const r = $(s).getBoundingClientRect();
+      if(r.top < kr.top && r.right > kr.left && r.left < kr.right && r.bottom > kr.top + 1) return true;
+    }
+  }
+  const w = $('#winArea');
+  if(w.offsetParent && w.getBoundingClientRect().bottom > play.bottom + 2) return true;
+  return false;
+}
+let fitQueued = false;
+function fitCheck(){
+  fitQueued = false;
+  const root = document.documentElement, was = root.classList.contains('free'), y = scrollY;
+  root.classList.remove('free');
+  if(FIT_MQ.matches && overflowing()) root.classList.add('free');
+  if(root.classList.contains('free')) scrollTo(0, y);
+  if(was !== root.classList.contains('free')) placeFrog(frogI, frogF);
+}
+function queueFit(){ if(!fitQueued){ fitQueued = true; requestAnimationFrame(fitCheck); } }
+addEventListener('resize', queueFit);
 
 /* ---------- counter + narration ---------- */
 function count(txt, kind){
@@ -959,6 +1042,9 @@ buildClock(); $('#frog').innerHTML = FROG; $('#ava').innerHTML = FROG;
 // First problem matches the classic example: 6:20 PM to 8:40 PM
 makeProblem({sh:6, sm:20, gap:2, em:40, ampm:'PM'});
 renderChrome(); renderStory(); renderStep();
+// Re-check the fit whenever the text or panels change, and once the fonts have loaded.
+new MutationObserver(queueFit).observe($('.wrap'), {childList:true, subtree:true, characterData:true, attributeFilter:['hidden']});
+queueFit(); if(document.fonts) document.fonts.ready.then(queueFit);
 })();
 </script>
 
